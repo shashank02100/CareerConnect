@@ -37,6 +37,7 @@
                 <a href="#jobs">Find Jobs</a>
                 <a href="#categories">Explore Careers</a>
                 <a href="#companies">Companies</a>
+                <a href="#dashboard">Dashboard</a>
             </div>
 
             <div class="nav-actions">
@@ -82,7 +83,14 @@
 
                     <div class="search-field">
                         <span class="search-icon">⌖</span>
-                        <input type="text" id="locationSearch" placeholder="Location">
+                        <select id="locationSearch" aria-label="Choose a city">
+                            <option value="">All cities</option>
+                            <option value="Bangalore">Bangalore</option>
+                            <option value="Delhi">Delhi</option>
+                            <option value="Hyderabad">Hyderabad</option>
+                            <option value="Mumbai">Mumbai</option>
+                            <option value="Pune">Pune</option>
+                        </select>
                     </div>
 
                     <button type="submit" class="search-button">
@@ -140,6 +148,17 @@
     </section>
 
 
+
+    <section class="dashboard-section" id="dashboard">
+      <div class="dashboard-shell">
+        <div class="dashboard-heading"><div><span class="section-label">YOUR CAREER SPACE</span><h2>Your dashboard</h2><p>Keep track of saved roles and next steps.</p></div><a class="dashboard-browse" href="#jobs">Explore jobs &rarr;</a></div>
+        <div class="dashboard-welcome"><div class="dashboard-avatar">CC</div><div><span class="dashboard-kicker">WELCOME BACK</span><h3>Your next opportunity is waiting.</h3><p>Save roles that interest you and revisit them here.</p></div><div class="dashboard-profile"><div><span>Profile strength</span><strong>70%</strong></div><div class="dashboard-track"><i></i></div><small>Complete your profile to stand out.</small></div></div>
+        <div class="dashboard-stats"><article><b id="savedJobMetric">0</b><span>Saved jobs</span></article><article><b>6</b><span>Featured roles</span></article><article><b>1 / 3</b><span>Profile checklist</span></article></div>
+        <div class="dashboard-columns"><article class="dashboard-card"><div class="dashboard-card-title"><div><span class="dashboard-kicker">YOUR SHORTLIST</span><h3>Saved jobs</h3></div><a href="#jobs">Browse jobs &rarr;</a></div><div id="savedJobsList" class="saved-job-list" aria-live="polite"></div></article>
+        <article class="dashboard-card"><span class="dashboard-kicker">NEXT STEPS</span><h3>Profile checklist</h3><div class="dashboard-check"><span class="done">&#10003;</span><div><b>Contact details</b><small>Ready to go</small></div></div><div class="dashboard-check"><span>2</span><div><b>Add your experience</b><small>Help employers see your strengths</small></div></div><div class="dashboard-check"><span>3</span><div><b>Add skills and education</b><small>Show what you bring to a role</small></div></div></article></div>
+        <p class="dashboard-note">Preview dashboard. Saved jobs are stored in this browser.</p>
+      </div>
+    </section>
     <!-- CATEGORIES SECTION -->
     <section class="categories-section" id="categories">
 
@@ -430,6 +449,7 @@
                 <a href="#jobs">Find Jobs</a>
                 <a href="#categories">Career Categories</a>
                 <a href="#companies">Companies</a>
+                <a href="#dashboard">Dashboard</a>
             </div>
 
             <div class="footer-links">

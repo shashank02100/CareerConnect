@@ -143,6 +143,32 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("resetFilters").addEventListener("click", resetFilters);
 
 
+
+    function renderDashboardSavedJobs() {
+        const list = document.getElementById("savedJobsList");
+        const metric = document.getElementById("savedJobMetric");
+        if (!list || !metric) return;
+        const savedCards = Array.from(jobCards).filter(function (card) {
+            return savedJobs.includes(card.dataset.title);
+        });
+        metric.textContent = savedCards.length;
+        if (!savedCards.length) {
+            list.innerHTML = '<div class="saved-empty">Your shortlist is ready. <a href="#jobs">Explore featured jobs</a></div>';
+            return;
+        }
+        list.innerHTML = savedCards.map(function (card) {
+            return '<div class="saved-job-row"><span class="saved-job-mark">' + card.dataset.company.charAt(0) + '</span><div><b>' + card.dataset.title + '</b><small>' + card.dataset.company + ' &middot; ' + card.dataset.location + '</small></div><button class="saved-job-open" type="button" data-saved-title="' + card.dataset.title + '">View role</button></div>';
+        }).join("");
+        list.querySelectorAll(".saved-job-open").forEach(function (button) {
+            button.addEventListener("click", function () {
+                const card = Array.from(jobCards).find(function (item) {
+                    return item.dataset.title === button.dataset.savedTitle;
+                });
+                if (card) card.querySelector(".details-btn").click();
+            });
+        });
+    }
+
     // SAVE JOBS
 
     let savedJobs = [];
@@ -157,7 +183,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     document.querySelectorAll(".save-btn").forEach(function (button) {
 
-        const card = button.closest(".job-card");
+        const card = button.closest(".job-item");
         const title = card.dataset.title;
 
         function updateButton() {
@@ -184,6 +210,7 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
             updateButton();
+            renderDashboardSavedJobs();
         });
     });
 
@@ -277,7 +304,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         button.addEventListener("click", function () {
 
-            const title = button.dataset.job;
+            const title = button.closest(".job-item").dataset.title;
             const job = jobInformation[title];
 
             if (!job) return;
@@ -344,6 +371,8 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
+
+    renderDashboardSavedJobs()
 
     // INITIAL DISPLAY
 
